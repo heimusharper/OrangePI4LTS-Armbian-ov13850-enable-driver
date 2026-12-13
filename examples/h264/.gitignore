@@ -1,0 +1,13 @@
+/driver/
+/mpp/
+/out/
+/auto-exposure
+/check-alloc
+/check-import
+/check.sh
+/isp-mpp
+/isp-tone
+/SHA256SUMS
+/*.h264
+/*.dtb
+/*.dtbo
