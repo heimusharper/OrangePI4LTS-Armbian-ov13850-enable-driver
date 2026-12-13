@@ -1,0 +1,15 @@
+*.yuyv
+*.raw
+*.jpg
+*.png
+*.ko
+*.o
+*.mod
+*.mod.c
+*.cmd
+*.dtbo
+Module.symvers
+modules.order
+.tmp_versions/
+build/
+wb-run
