@@ -2,6 +2,10 @@
 
 Capture frames from the 13 MP MIPI CSI-2 camera on **CAM0** using the RK3399 ISP. This repository includes the OV13850 sensor driver, the Linux rkisp1 driver packaged as an external module, a device tree overlay, and small V4L2 capture and white balance tools.
 
+## [Example — Hardware H.264 over RTSP with automatic exposure](examples/h264/README.md)
+
+Stream CAM0 to a second computer at **1920 × 1080 and about 28.4 fps**. The example passes NV12 or YUYV buffers from RKISP1 to the RK3399 VEPU2 encoder via DMA-BUF. FFmpeg publishes the encoded stream to MediaMTX on demand. The experimental encoder driver temporarily takes over the VPU from Hantro. Still capture works independently.
+
 ## Tested hardware and software
 
 | Component | Result |
@@ -13,7 +17,7 @@ Capture frames from the 13 MP MIPI CSI-2 camera on **CAM0** using the RK3399 ISP
 | YUYV capture | 2112 × 1568 and 4224 × 3136 |
 | Full resolution | 30 consecutive frames at 7.51 fps |
 
-The test kernel had V4L platform drivers disabled and both ISP nodes disabled. Existing video nodes belonged to codecs and image processing hardware. CAM1, autofocus, automatic exposure and continuous auto white balance are outside the tested setup.
+The test kernel had V4L platform drivers disabled and both ISP nodes disabled. Existing video nodes belonged to codecs and image processing hardware. CAM1, autofocus and continuous auto white balance are outside the tested setup.
 
 ## 1. Prepare the board
 

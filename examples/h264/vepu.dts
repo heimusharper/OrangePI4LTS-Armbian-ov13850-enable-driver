@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+/plugin/;
+&{/} {
+    #address-cells = <2>;
+    #size-cells = <2>;
+    vepu@ff650000 {
+        compatible = "rockchip,vpu-encoder-v2";
+        reg = <0x0 0xff650000 0x0 0x400>;
+        interrupt-parent = <&gic>;
+        interrupts = <0 114 4 0>;
+        interrupt-names = "irq_enc";
+        clocks = <&cru 235>, <&cru 490>;
+        clock-names = "aclk_vcodec", "hclk_vcodec";
+        resets = <&cru 83>, <&cru 81>;
+        reset-names = "shared_video_h", "shared_video_a";
+        iommus = <&vpu_mmu>;
+        rockchip,srv = <&cam_mpp>;
+        rockchip,taskqueue-node = <0>;
+        rockchip,resetgroup-node = <0>;
+        power-domains = <&power 31>;
+        status = "okay";
+    };
+};

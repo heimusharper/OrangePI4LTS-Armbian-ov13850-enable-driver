@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-2.0-only
+logLevel: info
+rtsp: true
+rtspAddress: 127.0.0.1:8554
+rtspTransports: [tcp]
+rtmp: false
+hls: false
+webrtc: false
+srt: false
+moq: false
+api: false
+metrics: false
+pprof: false
+playback: false
+authMethod: internal
+authInternalUsers:
+  - user: any
+    ips: [127.0.0.1]
+    permissions:
+      - action: publish
+        path: cam0
+  - user: any
+    ips: [127.0.0.1]
+    permissions:
+      - action: read
+        path: cam0
+paths:
+  cam0:
+    runOnDemand: bash ../h264/publish-h264.sh
+    runOnDemandStartTimeout: 20s
+    runOnDemandCloseAfter: 8s
